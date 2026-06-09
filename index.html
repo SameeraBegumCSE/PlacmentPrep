@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Java Mastery Plan — June 2025</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --card: #1a1a26;
+            --border: #2a2a40;
+            --accent: #7c3aed;
+            --accent2: #06b6d4;
+            --accent3: #f59e0b;
+            --green: #10b981;
+            --red: #ef4444;
+            --text: #e2e8f0;
+            --muted: #64748b;
+            --glow: rgba(124, 58, 237, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -200px;
+            left: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .header .tag {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent2);
+            border: 1px solid var(--accent2);
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+
+        .header h1 {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 15px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 16px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+        }
+
+        .stat-card:nth-child(1)::before {
+            background: var(--accent);
+        }
+
+        .stat-card:nth-child(2)::before {
+            background: var(--accent2);
+        }
+
+        .stat-card:nth-child(3)::before {
+            background: var(--green);
+        }
+
+        .stat-card:nth-child(4)::before {
+            background: var(--accent3);
+        }
+
+        .stat-num {
+            font-size: 32px;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-card:nth-child(1) .stat-num {
+            color: var(--accent);
+        }
+
+        .stat-card:nth-child(2) .stat-num {
+            color: var(--accent2);
+        }
+
+        .stat-card:nth-child(3) .stat-num {
+            color: var(--green);
+        }
+
+        .stat-card:nth-child(4) .stat-num {
+            color: var(--accent3);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Daily Schedule */
+        .section-title {
+            font-size: 13px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .daily-template {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 40px;
+        }
+
+        .daily-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .time-blocks {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .time-block {
+            display: grid;
+            grid-template-columns: 110px 1fr 80px;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .time-block:hover {
+            border-color: var(--border);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .time-slot {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .time-activity {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .time-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .badge-learn {
+            background: rgba(124, 58, 237, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .badge-practice {
+            background: rgba(6, 182, 212, 0.12);
+            color: var(--accent2);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .badge-solve {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-review {
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--accent3);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .badge-break {
+            background: rgba(100, 116, 139, 0.1);
+            color: var(--muted);
+            border: 1px solid rgba(100, 116, 139, 0.2);
+        }
+
+        /* Week Plan */
+        .weeks-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .week-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .week-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .week-header:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .week-label {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .week-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        .week-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .week-dates {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .week-pill {
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .pill-1 {
+            background: rgba(124, 58, 237, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .pill-2 {
+            background: rgba(6, 182, 212, 0.12);
+            color: var(--accent2);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .pill-3 {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .pill-4 {
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--accent3);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .week-toggle {
+            font-size: 20px;
+            color: var(--muted);
+            transition: transform 0.3s;
+        }
+
+        .week-toggle.open {
+            transform: rotate(90deg);
+        }
+
+        .week-body {
+            padding: 0 24px 24px;
+            display: none;
+        }
+
+        .week-body.open {
+            display: block;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .topic-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .topic-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .topic-sub {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .lc-targets {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .lc-label {
+            font-size: 12px;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .lc-count {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .lc-easy {
+            color: var(--green);
+        }
+
+        .lc-med {
+            color: var(--accent3);
+        }
+
+        .lc-hard {
+            color: var(--red);
+        }
+
+        .divider {
+            width: 1px;
+            height: 30px;
+            background: var(--border);
+        }
+
+        /* Tips */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .tip-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .tip-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .tip-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .tip-text {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* Progress tracker */
+        .tracker {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 40px;
+        }
+
+        .progress-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .progress-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .progress-name {
+            font-weight: 600;
+        }
+
+        .progress-val {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .bar-bg {
+            background: var(--border);
+            border-radius: 4px;
+            height: 6px;
+        }
+
+        .bar-fill {
+            height: 6px;
+            border-radius: 4px;
+        }
+
+        /* Apna College mapping */
+        .ac-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-bottom: 40px;
+        }
+
+        .ac-table th {
+            text-align: left;
+            padding: 10px 16px;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .ac-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(42, 42, 64, 0.5);
+            vertical-align: top;
+        }
+
+        .ac-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .ac-table tr:hover td {
+            background: rgba(255, 255, 255, 0.015);
+        }
+
+        .ac-week-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 640px) {
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .time-block {
+                grid-template-columns: 90px 1fr;
+            }
+
+            .time-badge {
+                display: none;
+            }
+
+            .lc-targets {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="tag">// June 7 → June 30, 2025</div>
+            <h1>DSA Java<br>Mastery Plan</h1>
+            <p>8–9 hrs/day · Apna College + LeetCode · Target: 80% Competency</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-num">24</div>
+                <div class="stat-label">Days Remaining</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">200+</div>
+                <div class="stat-label">LeetCode Targets</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">16</div>
+                <div class="stat-label">DSA Topics</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">8–9h</div>
+                <div class="stat-label">Daily Hours</div>
+            </div>
+        </div>
+
+        <!-- Daily Template -->
+        <div class="section-title">Daily Schedule Template</div>
+        <div class="daily-template">
+            <div class="daily-title">Your 8–9 Hour Day (Every Day)</div>
+            <div class="time-blocks">
+                <div class="time-block">
+                    <div class="time-slot">6:00 – 7:30</div>
+                    <div class="time-activity">🎬 Apna College Lecture(s) — Watch with full focus, take handwritten
+                        notes</div>
+                    <div class="time-badge badge-learn">LEARN</div>
+                </div>
+                <div class="time-block">
+                    <div class="time-slot">7:30 – 8:00</div>
+                    <div class="time-activity">☕ Break + Revise notes, redraw diagrams, no screen</div>
+                    <div class="time-badge badge-break">BREAK</div>
+                </div>
+                <div class="time-block">
+                    <div class="time-slot">8:00 – 10:30</div>
+                    <div class="time-activity">💻 Apna College Questions — Code from scratch in Java, no copy-paste
+                    </div>
+                    <div class="time-badge badge-practice">CODE</div>
+                </div>
+                <div class="time-block">
+                    <div class="time-slot">10:30 – 11:00</div>
+                    <div class="time-activity">🍽️ Meal break — Walk, eat, rest eyes</div>
+                    <div class="time-badge badge-break">BREAK</div>
+                </div>
+                <div class="time-block">
+                    <div class="time-slot">11:00 – 1:30</div>
+                    <div class="time-activity">🟡 LeetCode Easy (3–4 Qs) — Understand pattern, dry run before coding
+                    </div>
+                    <div class="time-badge badge-solve">SOLVE</div>
+                </div>
+                <div class="time-block">
+                    <div class="time-slot">1:30 – 4:00</div>
+                    <div class="time-activity">🟠 LeetCode Medium (2–3 Qs) — Attempt 20 min then check approach if stuck
+                    </div>
+                    <div class="time-badge badge-solve">SOLVE</div>
+                </div>
+                <div class="time-block">
+                    <div class="time-slot">4:00 – 4:30</div>
+                    <div class="time-activity">😴 Power nap or full rest — Critical for memory consolidation</div>
+                    <div class="time-badge badge-break">REST</div>
+                </div>
+                <div class="time-block">
+                    <div class="time-slot">4:30 – 6:30</div>
+                    <div class="time-activity">🔁 Revision Block — Redo yesterday's questions without looking, check
+                        edge cases</div>
+                    <div class="time-badge badge-review">REVISE</div>
+                </div>
+                <div class="time-block">
+                    <div class="time-slot">6:30 – 7:30</div>
+                    <div class="time-activity">📓 Notes + Concept Journal — Write patterns, edge cases, time
+                        complexities in your own words</div>
+                    <div class="time-badge badge-review">NOTES</div>
+                </div>
+                <div class="time-block">
+                    <div class="time-slot">7:30 – 8:30</div>
+                    <div class="time-activity">🔴 1 LeetCode Hard — Read, think on paper 30 min, see editorial,
+                        understand only</div>
+                    <div class="time-badge badge-solve">HARD</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Week Plans -->
+        <div class="section-title">4-Week Breakdown</div>
+        <div class="weeks-grid">
+
+            <!-- Week 1 -->
+            <div class="week-card">
+                <div class="week-header" onclick="toggleWeek(1)">
+                    <div class="week-label">
+                        <div>
+                            <div class="week-num">WEEK 01 · FOUNDATIONS</div>
+                            <div class="week-title">Java + Arrays + Strings + Recursion</div>
+                            <div class="week-dates">June 7 (eve) → June 13</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px">
+                        <div class="week-pill pill-1">Foundation</div>
+                        <div class="week-toggle" id="toggle-1">▶</div>
+                    </div>
+                </div>
+                <div class="week-body" id="body-1">
+                    <div class="topic-grid">
+                        <div class="topic-item">
+                            <div class="topic-name">Java Essentials</div>
+                            <div class="topic-sub">Generics, Collections (ArrayList, HashMap, HashSet), Comparator,
+                                StringBuilder, 2D arrays</div>
+                        </div>
+                        <div class="topic-item">
+                            <div class="topic-name">Arrays (1D & 2D)</div>
+                            <div class="topic-sub">Prefix sum, sliding window, two pointers, Kadane's algorithm, sorting
+                                tricks</div>
+                        </div>
+                        <div class="topic-item">
+                            <div class="topic-name">Strings</div>
+                            <div class="topic-sub">StringBuilder, palindrome, anagram, sliding window on strings,
+                                frequency maps</div>
+                        </div>
+                        <div class="topic-item">
+                            <div class="topic-name">Recursion & Backtracking</div>
+                            <div class="topic-sub">Recursion tree, base cases, subsets, permutations, N-Queens basics
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lc-targets">
+                        <div>
+                            <div class="lc-label">LeetCode Target</div>
+                            <div class="lc-count lc-easy">20 Easy</div>
+                        </div>
+                        <div class="divider"></div>
+                        <div>
+                            <div class="lc-label"></div>
+                            <div class="lc-count lc-med">10 Medium</div>
+                        </div>
+                        <div class="divider"></div>
+                        <div>
+                            <div class="lc-label">Key LCs</div>
+                            <div style="font-size:12px;color:var(--muted)">Two Sum, Best Time Buy Sell, Max Subarray,
+                                Valid Palindrome, Group Anagrams, Subsets, Permutations</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 2 -->
+            <div class="week-card">
+                <div class="week-header" onclick="toggleWeek(2)">
+                    <div class="week-label">
+                        <div>
+                            <div class="week-num">WEEK 02 · LINEAR STRUCTURES</div>
+                            <div class="week-title">Linked List + Stack + Queue + Hashing</div>
+                            <div class="week-dates">June 14 → June 20</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px">
+                        <div class="week-pill pill-2">Core DS</div>
+                        <div class="week-toggle" id="toggle-2">▶</div>
+                    </div>
+                </div>
+                <div class="week-body" id="body-2">
+                    <div class="topic-grid">
+                        <div class="topic-item">
+                            <div class="topic-name">Linked List</div>
+                            <div class="topic-sub">Singly, Doubly, reversal, cycle detection (Floyd's), merge,
+                                intersection, slow-fast pointer</div>
+                        </div>
+                        <div class="topic-item">
+                            <div class="topic-name">Stack</div>
+                            <div class="topic-sub">Next Greater Element, valid parentheses, monotonic stack, stock span,
+                                min stack</div>
+                        </div>
+                        <div class="topic-item">
+                            <div class="topic-name">Queue & Deque</div>
+                            <div class="topic-sub">BFS basis, sliding window max (deque), circular queue implementation
+                            </div>
+                        </div>
+                        <div class="topic-item">
+                            <div class="topic-name">Hashing Deep Dive</div>
+                            <div class="topic-sub">HashMap internals, collision, LRU Cache design, count frequencies,
+                                two-sum patterns</div>
+                        </div>
+                    </div>
+                    <div class="lc-targets">
+                        <div>
+                            <div class="lc-label">LeetCode Target</div>
+                            <div class="lc-count lc-easy">15 Easy</div>
+                        </div>
+                        <div class="divider"></div>
+                        <div>
+                            <div class="lc-label"></div>
+                            <div class="lc-count lc-med">15 Medium</div>
+                        </div>
+                        <div class="divider"></div>
+                        <div>
+                            <div class="lc-label">Key LCs</div>
+                            <div style="font-size:12px;color:var(--muted)">Reverse LL, Detect Cycle, LRU Cache, Valid
+                                Parentheses, Next Greater Element, Sliding Window Maximum</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 3 -->
+            <div class="week-card">
+                <div class="week-header" onclick="toggleWeek(3)">
+                    <div class="week-label">
+                        <div>
+                            <div class="week-num">WEEK 03 · TREES & GRAPHS</div>
+                            <div class="week-title">Binary Trees + BST + Graphs + Heaps</div>
+                            <div class="week-dates">June 21 → June 26</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px">
+                        <div class="week-pill pill-3">Advanced DS</div>
+                        <div class="week-toggle" id="toggle-3">▶</div>
+                    </div>
+                </div>
+                <div class="week-body" id="body-3">
+                    <div class="topic-grid">
+                        <div class="topic-item">
+                            <div class="topic-name">Binary Trees</div>
+                            <div class="topic-sub">All traversals (BFS/DFS), height, diameter, LCA, zigzag, boundary,
+                                views (top/left/right)</div>
+                        </div>
+                        <div class="topic-item">
+                            <div class="topic-name">BST</div>
+                            <div class="topic-sub">Insert/delete/search, kth smallest, validate BST, floor/ceil, inorder
+                                sorted property</div>
+                        </div>
+                        <div class="topic-item">
+                            <div class="topic-name">Graphs</div>
+                            <div class="topic-sub">BFS, DFS, topological sort (Kahn's), cycle detection, connected
+                                components, Dijkstra</div>
+                        </div>
+                        <div class="topic-item">
+                            <div class="topic-name">Heaps & Priority Queue</div>
+                            <div class="topic-sub">Min/max heap, Top K elements, K closest, merge K sorted, heap sort
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lc-targets">
+                        <div>
+                            <div class="lc-label">LeetCode Target</div>
+                            <div class="lc-count lc-easy">10 Easy</div>
+                        </div>
+                        <div class="divider"></div>
+                        <div>
+                            <div class="lc-label"></div>
+                            <div class="lc-count lc-med">20 Medium</div>
+                        </div>
+                        <div class="divider"></div>
+                        <div>
+                            <div class="lc-label">Key LCs</div>
+                            <div style="font-size:12px;color:var(--muted)">LCA, BT ZigZag, Number of Islands, Course
+                                Schedule, Top K Frequent, Kth Largest, Word Ladder</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 4 -->
+            <div class="week-card">
+                <div class="week-header" onclick="toggleWeek(4)">
+                    <div class="week-label">
+                        <div>
+                            <div class="week-num">WEEK 04 · ALGORITHMS</div>
+                            <div class="week-title">DP + Searching/Sorting + Final Revision</div>
+                            <div class="week-dates">June 27 → June 30</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px">
+                        <div class="week-pill pill-4">Algorithms</div>
+                        <div class="week-toggle" id="toggle-4">▶</div>
+                    </div>
+                </div>
+                <div class="week-body" id="body-4">
+                    <div class="topic-grid">
+                        <div class="topic-item">
+                            <div class="topic-name">Dynamic Programming</div>
+                            <div class="topic-sub">Memoization → Tabulation. 0/1 Knapsack, LCS, LIS, Coin Change, DP on
+                                strings, DP on grid</div>
+                        </div>
+                        <div class="topic-item">
+                            <div class="topic-name">Binary Search (Advanced)</div>
+                            <div class="topic-sub">BS on answer, rotated arrays, peak element, search matrix, allocate
+                                pages</div>
+                        </div>
+                        <div class="topic-item">
+                            <div class="topic-name">Sorting Algorithms</div>
+                            <div class="topic-sub">Merge sort (count inversions), Quick sort, Counting sort; sort + DS
+                                combos</div>
+                        </div>
+                        <div class="topic-item">
+                            <div class="topic-name">Mock Assessments</div>
+                            <div class="topic-sub">2 full timed mocks (90 min each), review all weak topics, speed
+                                drills</div>
+                        </div>
+                    </div>
+                    <div class="lc-targets">
+                        <div>
+                            <div class="lc-label">LeetCode Target</div>
+                            <div class="lc-count lc-easy">5 Easy</div>
+                        </div>
+                        <div class="divider"></div>
+                        <div>
+                            <div class="lc-label"></div>
+                            <div class="lc-count lc-med">15 Medium</div>
+                        </div>
+                        <div class="divider"></div>
+                        <div>
+                            <div class="lc-label">Key LCs</div>
+                            <div style="font-size:12px;color:var(--muted)">Climbing Stairs, Coin Change, LCS, Unique
+                                Paths, Word Break, Search Rotated Array, Find Peak</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Progress Tracker -->
+        <div class="section-title">Topic Mastery Roadmap</div>
+        <div class="tracker">
+            <div class="daily-title" style="margin-bottom:24px">Target Coverage by June 30</div>
+            <div class="progress-bars">
+                <div class="progress-row">
+                    <div class="progress-meta"><span class="progress-name">Arrays & Strings</span><span
+                            class="progress-val">Week 1</span></div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width:100%;background:var(--accent)"></div>
+                    </div>
+                </div>
+                <div class="progress-row">
+                    <div class="progress-meta"><span class="progress-name">Recursion & Backtracking</span><span
+                            class="progress-val">Week 1</span></div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width:100%;background:var(--accent)"></div>
+                    </div>
+                </div>
+                <div class="progress-row">
+                    <div class="progress-meta"><span class="progress-name">Linked List + Stack + Queue</span><span
+                            class="progress-val">Week 2</span></div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width:75%;background:var(--accent2)"></div>
+                    </div>
+                </div>
+                <div class="progress-row">
+                    <div class="progress-meta"><span class="progress-name">Hashing</span><span class="progress-val">Week
+                            2</span></div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width:75%;background:var(--accent2)"></div>
+                    </div>
+                </div>
+                <div class="progress-row">
+                    <div class="progress-meta"><span class="progress-name">Trees & BST</span><span
+                            class="progress-val">Week 3</span></div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width:50%;background:var(--green)"></div>
+                    </div>
+                </div>
+                <div class="progress-row">
+                    <div class="progress-meta"><span class="progress-name">Graphs</span><span class="progress-val">Week
+                            3</span></div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width:50%;background:var(--green)"></div>
+                    </div>
+                </div>
+                <div class="progress-row">
+                    <div class="progress-meta"><span class="progress-name">Heaps & Priority Queue</span><span
+                            class="progress-val">Week 3</span></div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width:50%;background:var(--green)"></div>
+                    </div>
+                </div>
+                <div class="progress-row">
+                    <div class="progress-meta"><span class="progress-name">Dynamic Programming</span><span
+                            class="progress-val">Week 4</span></div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width:25%;background:var(--accent3)"></div>
+                    </div>
+                </div>
+                <div class="progress-row">
+                    <div class="progress-meta"><span class="progress-name">Binary Search (Advanced)</span><span
+                            class="progress-val">Week 4</span></div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width:25%;background:var(--accent3)"></div>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top:16px;font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace">
+                Bar width = how far into the month you'll complete it. Fill manually as you progress!
+            </div>
+        </div>
+
+        <!-- Apna College Mapping -->
+        <div class="section-title">Apna College Playlist Mapping</div>
+        <table class="ac-table">
+            <thead>
+                <tr>
+                    <th>Week</th>
+                    <th>Apna College Playlist Section</th>
+                    <th>Questions to Target</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="ac-week-badge pill-1"
+                            style="font-size:11px;padding:3px 10px;border-radius:20px;">Week 1</span></td>
+                    <td>Java Basics, Arrays, Strings, Recursion & Backtracking</td>
+                    <td>All AC questions + 5 LC per AC topic</td>
+                </tr>
+                <tr>
+                    <td><span class="ac-week-badge pill-2"
+                            style="font-size:11px;padding:3px 10px;border-radius:20px;">Week 2</span></td>
+                    <td>Linked List (full), Stack & Queue, HashMap/HashSet</td>
+                    <td>All AC questions + LeetCode medium for each</td>
+                </tr>
+                <tr>
+                    <td><span class="ac-week-badge pill-3"
+                            style="font-size:11px;padding:3px 10px;border-radius:20px;">Week 3</span></td>
+                    <td>Trees (BT + BST), Graphs (BFS/DFS/Topo), Heaps</td>
+                    <td>All AC questions + 4 LC medium per topic</td>
+                </tr>
+                <tr>
+                    <td><span class="ac-week-badge pill-4"
+                            style="font-size:11px;padding:3px 10px;border-radius:20px;">Week 4</span></td>
+                    <td>DP playlist, Binary Search advanced, Sorting</td>
+                    <td>Top 15 DP patterns + Binary Search on answer problems</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Tips -->
+        <div class="section-title">Power Habits for 80% Mastery</div>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <div class="tip-icon">🧠</div>
+                <div class="tip-title">Dry Run Before Coding</div>
+                <div class="tip-text">Every single problem — write input/output on paper, trace through your logic
+                    manually before opening IDE. This builds problem-solving muscle.</div>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">⏱️</div>
+                <div class="tip-title">20-Minute Stuck Rule</div>
+                <div class="tip-text">If stuck after 20 min on medium — read just the approach/hint, not code. Close
+                    hint, then code yourself. Never copy solutions.</div>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">📓</div>
+                <div class="tip-title">Pattern Journal</div>
+                <div class="tip-text">Keep a "Pattern Notebook." After every solved problem, write: Pattern Name → When
+                    to use → Template → Complexity. Review every Sunday.</div>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🔁</div>
+                <div class="tip-title">Spaced Repetition</div>
+                <div class="tip-text">Re-solve problems from 3 days ago daily in the revision block. If you can solve it
+                    clean from memory, it's yours. If not, it goes back to practice queue.</div>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🎯</div>
+                <div class="tip-title">Think Aloud</div>
+                <div class="tip-text">Talk through your approach before and while coding — even to yourself.
+                    Verbalization reveals gaps. Simulate the interview experience from day 1.</div>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">⚠️</div>
+                <div class="tip-title">Always Test Edge Cases</div>
+                <div class="tip-text">Empty input, single element, all duplicates, negative numbers, INT_MAX. After
+                    every solve, run at least 3 edge case checks manually.</div>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">📊</div>
+                <div class="tip-title">Track Your Data</div>
+                <div class="tip-text">Daily: note questions solved, time taken, topics covered. Weekly: check if you're
+                    meeting targets. Adjust pacing, not effort.</div>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🚫</div>
+                <div class="tip-title">No Tutorial Hell</div>
+                <div class="tip-text">Watch each lecture ONCE. Then code. Don't re-watch lectures when stuck — re-read
+                    your notes first, Google second, re-watch only as last resort.</div>
+            </div>
+        </div>
+
+        <div
+            style="text-align:center;padding:32px 0;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:12px;">
+            Every day you skip is a pattern you won't recognize in an assessment. &nbsp;·&nbsp; You've got this. 💜
+        </div>
+
+    </div>
+
+    <script>
+  function toggleWeek(n) {
+    const body = document.getElementById('body-' + n);
+    const toggle = document.getElementById('toggle-' + n);
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    toggle.classList.toggle('open', !isOpen);
+  }
+  // Open week 1 by default
+  toggleWeek(1);
+    </script>
+</body>
+
+</html>
